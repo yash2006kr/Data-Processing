@@ -1,0 +1,67 @@
+Streamlit
+=========
+* Streamlit package is used to create web pages without using HTML
+
+Installing Streamlit
+--------------------
+pip install streamlit
+streamlit hello
+[OR]
+python -m streamlit hello
+[OR]
+py -m streamlit hello
+
+Running Streamlit Python Programs
+---------------------------------
+streamlit run streamlit_demo1.py
+
+Streamlit Widgets
+-----------------
+I. Text Elements
+* title()
+* text()
+* header()
+* subheader()
+* caption()
+* divider()
+* markdown()
+* latex()
+* code()
+
+II. Media Elements
+* image()
+* audio()
+* video()
+
+III. Data Elements
+* metric()
+* dataframe()
+* data_editor()
+
+IV. Input Elements
+* text_input()
+* number_input()
+* date_input()
+* chat_input()
+* button()
+* checkbox()
+* toggle()
+* selectbox()
+* multiselect()
+* slider()
+
+V. Layouts & Containers
+* columns
+* tabs
+* sidebar
+
+
+
+
+
+
+
+
+
+
+

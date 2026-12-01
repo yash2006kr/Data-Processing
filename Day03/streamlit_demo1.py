@@ -1,0 +1,30 @@
+import pandas as pd
+import streamlit as st
+# Text Elements
+st.title('Welcome to Streamlit')
+st.text('DB IT College')
+st.header('Samsung Innovation Campus')
+st.subheader('Coding and Programming Course')
+st.caption('Chapter 8: Streamlit')
+st.divider()
+st.markdown('# 8.1: Installing Streamlit')
+st.markdown('## 8.2: Running Streamlit Programs')
+st.markdown('### 8.3: Streamlit Widgets')
+st.markdown('Create Web Pages using Streamlit without **HTML**')
+st.markdown('Streamlit is a _Python package_')
+st.markdown('Streamlit contains many **_widgets_**')
+st.latex(r'''a + ar + a r^2 ''')
+st.code('a=5')
+# Media Elements
+st.image('Lamborghini.jpg')
+st.audio('sample-audio.mp3')
+st.video('sample-video.mp4')
+# Data Elements
+st.metric(label='Temperature', value="26.5 C", delta="1.5 C")
+st.metric(label='Temperature', value="26.5 C", delta="-1.0 C")
+st.metric('Windspeed', '15 kmph', '-8%')
+st.metric('Humidity', '72%', '4%')
+titanic_df = pd.read_csv('titanic-dataset.csv')
+st.dataframe(titanic_df)
+st.table(titanic_df.head(10))
+st.data_editor(titanic_df)
