@@ -1,0 +1,321 @@
+/* Student Performance Analytics — Modern SaaS Dashboard Styling */
+
+.stApp {
+    background-color: #F4F6FC;
+    color: #25263A;
+}
+
+/* Make Streamlit's native top bar transparent & non-blocking while keeping sidebar toggle usable */
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    height: 2.6rem !important;
+    pointer-events: none;
+}
+
+header[data-testid="stHeader"] button,
+header[data-testid="stHeader"] a {
+    pointer-events: auto;
+}
+
+[data-testid="stAppDeployButton"],
+.stDeployButton {
+    display: none !important;
+}
+
+.block-container {
+    padding-top: 3.4rem !important;
+    padding-bottom: 2.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1440px;
+}
+
+/* Top Navigation Header */
+.top-header-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7F0;
+    border-radius: 16px;
+    padding: 0.9rem 1.35rem;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 2px 10px rgba(37, 38, 58, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.brand-group {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #EFE9FA;
+    color: #5420B8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    border: 1px solid #DFD5F6;
+}
+
+.brand-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #25263A;
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    margin: 0.15rem 0 0 0;
+    font-size: 0.82rem;
+    color: #85889A;
+}
+
+.header-meta-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.meta-pill {
+    background: #F4F6FC;
+    border: 1px solid #E5E7F0;
+    border-radius: 999px;
+    padding: 0.32rem 0.78rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #25263A;
+}
+
+.meta-pill.accent {
+    background: #EFE9FA;
+    border-color: #DFD5F6;
+    color: #5420B8;
+}
+
+/* Dashboard Card Containers */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7F0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 2px 10px rgba(37, 38, 58, 0.03);
+}
+
+.card-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #25263A;
+    margin: 0 0 0.2rem 0;
+}
+
+.card-subtitle {
+    font-size: 0.8rem;
+    color: #85889A;
+    margin: 0 0 0.75rem 0;
+}
+
+/* KPI Card Styling */
+.kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7F0;
+    border-radius: 16px;
+    padding: 1rem 1.1rem;
+    box-shadow: 0 2px 10px rgba(37, 38, 58, 0.03);
+    height: 100%;
+}
+
+.kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.45rem;
+}
+
+.kpi-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #85889A;
+}
+
+.kpi-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.kpi-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #25263A;
+    line-height: 1.15;
+    margin-bottom: 0.35rem;
+}
+
+.kpi-foot {
+    font-size: 0.78rem;
+    color: #85889A;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.delta-up {
+    color: #22B573;
+    font-weight: 700;
+}
+
+.delta-down {
+    color: #E65A65;
+    font-weight: 700;
+}
+
+/* Student Mini Cards (Top Performers & Attention List) */
+.student-row-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #E5E7F0;
+    border-radius: 12px;
+    background: #FAFBFD;
+    margin-bottom: 0.55rem;
+}
+
+.student-left {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+}
+
+.avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #EFE9FA;
+    color: #5420B8;
+    font-weight: 700;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.avatar-warn {
+    background: #FDECEE;
+    color: #E65A65;
+}
+
+.student-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #25263A;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.student-meta {
+    font-size: 0.75rem;
+    color: #85889A;
+    margin: 0.1rem 0 0 0;
+}
+
+.student-right {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.score-pill {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.pill-green { background: #E8F8F0; color: #1A8F5B; }
+.pill-blue  { background: #EBF4FD; color: #2278C7; }
+.pill-orange { background: #FEF4E6; color: #C97D16; }
+.pill-red   { background: #FDECEE; color: #C9424D; }
+
+.dist-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid #E5E7F0;
+}
+
+.dist-label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #25263A;
+}
+
+/* Sidebar Polish */
+section[data-testid="stSidebar"] {
+    background-color: #FFFFFF;
+    border-right: 1px solid #E5E7F0;
+}
+
+/* Native st.metric refinement */
+div[data-testid="stMetric"] {
+    background: #FFFFFF;
+    border: 1px solid #E5E7F0;
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    box-shadow: 0 2px 8px rgba(37, 38, 58, 0.03);
+}
+
+/* Responsive adjustments for Tablet & Mobile */
+@media (max-width: 1024px) {
+    .block-container {
+        padding-left: 1.1rem;
+        padding-right: 1.1rem;
+    }
+    .kpi-value {
+        font-size: 1.45rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 3.4rem !important;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    .top-header-card {
+        padding: 0.8rem 1rem;
+    }
+    .brand-title {
+        font-size: 1.05rem;
+    }
+    .kpi-value {
+        font-size: 1.35rem;
+    }
+    div[data-testid="stHorizontalBlock"] {
+        flex-direction: column !important;
+        gap: 0.65rem !important;
+    }
+    div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+}
