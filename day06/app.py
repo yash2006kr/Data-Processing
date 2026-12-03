@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime
+import textwrap
 from pathlib import Path
 
 import streamlit as st
@@ -24,8 +25,7 @@ CSS_PATH = APP_DIR / "assets" / "style.css"
 def _inject_dark_override(dark_mode: bool) -> None:
     """Apply optional soft slate dark theme override with accessible high-contrast text."""
     if dark_mode:
-        st.markdown(
-            """
+        css = textwrap.dedent("""
             <style>
             .stApp { background-color: #141625; color: #F1F3FA; }
             section[data-testid="stSidebar"] {
@@ -87,9 +87,8 @@ def _inject_dark_override(dark_mode: bool) -> None:
                 color: #C7B2FF !important;
             }
             </style>
-            """,
-            unsafe_allow_html=True,
-        )
+        """).strip()
+        st.markdown(css, unsafe_allow_html=True)
 
 
 def _init_session_state() -> None:
@@ -112,21 +111,19 @@ def _render_top_header(df) -> bool:
     h_left, h_ctrl1, h_ctrl2 = st.columns([3.7, 0.9, 0.9], vertical_alignment="center")
     with h_left:
         st.markdown(
-            f"""
-            <div class="top-header-card" style="margin-bottom:0;">
-                <div class="brand-group">
-                    <div class="brand-icon">🎓</div>
-                    <div>
-                        <p class="brand-title">Student Performance Analytics</p>
-                        <p class="brand-subtitle">Academic Insights Dashboard</p>
-                    </div>
-                </div>
-                <div class="header-meta-group">
-                    <span class="meta-pill accent">AY {current_ay}</span>
-                    <span class="meta-pill">Updated: {last_updated}</span>
-                </div>
-            </div>
-            """,
+            (
+                f'<div class="top-header-card" style="margin-bottom:0;">'
+                f'<div class="brand-group">'
+                f'<div class="brand-icon">🎓</div>'
+                f'<div>'
+                f'<p class="brand-title">Student Performance Analytics</p>'
+                f'<p class="brand-subtitle">Academic Insights Dashboard</p>'
+                f'</div></div>'
+                f'<div class="header-meta-group">'
+                f'<span class="meta-pill accent">AY {current_ay}</span>'
+                f'<span class="meta-pill">Updated: {last_updated}</span>'
+                f'</div></div>'
+            ),
             unsafe_allow_html=True,
         )
     with h_ctrl1:

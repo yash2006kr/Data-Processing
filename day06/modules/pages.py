@@ -67,19 +67,16 @@ def _kpi_card_html(
         arrow = "▲" if delta >= 0 else "▼"
         delta_html = f'<span class="{cls}">{arrow} {delta:+}{delta_suffix} vs prev year</span>'
 
-    return f"""
-    <div class="kpi-card">
-        <div class="kpi-top">
-            <span class="kpi-label">{html.escape(label)}</span>
-            <span class="kpi-icon" style="background:{icon_bg};color:{icon_color};">{icon}</span>
-        </div>
-        <div class="kpi-value">{html.escape(value)}</div>
-        <div class="kpi-foot">
-            <span>{html.escape(subtitle)}</span>
-            {delta_html}
-        </div>
-    </div>
-    """
+    return (
+        f'<div class="kpi-card">'
+        f'<div class="kpi-top">'
+        f'<span class="kpi-label">{html.escape(label)}</span>'
+        f'<span class="kpi-icon" style="background:{icon_bg};color:{icon_color};">{icon}</span>'
+        f'</div>'
+        f'<div class="kpi-value">{html.escape(value)}</div>'
+        f'<div class="kpi-foot"><span>{html.escape(subtitle)}</span>{delta_html}</div>'
+        f'</div>'
+    )
 
 
 def _render_dashboard_filters(df: pd.DataFrame) -> tuple[pd.DataFrame, str]:
@@ -298,21 +295,19 @@ def render_dashboard_page(
             top_students = get_top_students(student_df, n=5)
             for _, row in top_students.iterrows():
                 st.markdown(
-                    f"""
-                    <div class="student-row-card">
-                        <div class="student-left">
-                            <div class="avatar-circle">{_initials(row['Student_Name'])}</div>
-                            <div style="min-width:0;">
-                                <p class="student-name">{html.escape(str(row['Student_Name']))}</p>
-                                <p class="student-meta">{html.escape(str(row['Student_ID']))} · {html.escape(str(row['Class']))}-{html.escape(str(row['Section']))}</p>
-                            </div>
-                        </div>
-                        <div class="student-right">
-                            <span class="score-pill pill-green">{row['Average_Marks_Pct']:.1f}%</span>
-                            <p class="student-meta">Att: {row['Attendance_Percentage']:.1f}%</p>
-                        </div>
-                    </div>
-                    """,
+                    (
+                        f'<div class="student-row-card">'
+                        f'<div class="student-left">'
+                        f'<div class="avatar-circle">{_initials(row["Student_Name"])}</div>'
+                        f'<div style="min-width:0;">'
+                        f'<p class="student-name">{html.escape(str(row["Student_Name"]))}</p>'
+                        f'<p class="student-meta">{html.escape(str(row["Student_ID"]))} · {html.escape(str(row["Class"]))}-{html.escape(str(row["Section"]))}</p>'
+                        f'</div></div>'
+                        f'<div class="student-right">'
+                        f'<span class="score-pill pill-green">{row["Average_Marks_Pct"]:.1f}%</span>'
+                        f'<p class="student-meta">Att: {row["Attendance_Percentage"]:.1f}%</p>'
+                        f'</div></div>'
+                    ),
                     unsafe_allow_html=True,
                 )
 
@@ -331,21 +326,19 @@ def render_dashboard_page(
                 for _, row in flagged.head(6).iterrows():
                     pcls = "pill-red" if row["Severity"] == "High" else "pill-orange"
                     st.markdown(
-                        f"""
-                        <div class="student-row-card">
-                            <div class="student-left">
-                                <div class="avatar-circle avatar-warn">{_initials(row['Student_Name'])}</div>
-                                <div style="min-width:0;">
-                                    <p class="student-name">{html.escape(str(row['Student_Name']))} <span style="font-weight:400;color:#85889A;">({html.escape(str(row['Student_ID']))})</span></p>
-                                    <p class="student-meta">⚠️ {html.escape(str(row['Reason']))}</p>
-                                </div>
-                            </div>
-                            <div class="student-right">
-                                <span class="score-pill {pcls}">{row['Average_Marks_Pct']:.1f}%</span>
-                                <p class="student-meta">Att: {row['Attendance_Percentage']:.1f}%</p>
-                            </div>
-                        </div>
-                        """,
+                        (
+                            f'<div class="student-row-card">'
+                            f'<div class="student-left">'
+                            f'<div class="avatar-circle avatar-warn">{_initials(row["Student_Name"])}</div>'
+                            f'<div style="min-width:0;">'
+                            f'<p class="student-name">{html.escape(str(row["Student_Name"]))} <span style="font-weight:400;color:#85889A;">({html.escape(str(row["Student_ID"]))})</span></p>'
+                            f'<p class="student-meta">⚠️ {html.escape(str(row["Reason"]))}</p>'
+                            f'</div></div>'
+                            f'<div class="student-right">'
+                            f'<span class="score-pill {pcls}">{row["Average_Marks_Pct"]:.1f}%</span>'
+                            f'<p class="student-meta">Att: {row["Attendance_Percentage"]:.1f}%</p>'
+                            f'</div></div>'
+                        ),
                         unsafe_allow_html=True,
                     )
                 if len(flagged) > 6:
@@ -436,16 +429,16 @@ def render_student_details_page(
         unsafe_allow_html=True,
     )
     o4.markdown(
-        f"""
-        <div class="kpi-card">
-            <div class="kpi-top">
-                <span class="kpi-label">Academic Status</span>
-                <span class="kpi-icon" style="background:#FEF4E6;color:#F4A340;">🏅</span>
-            </div>
-            <div style="margin:0.35rem 0;"><span class="score-pill {status_pill}" style="font-size:1rem;padding:0.35rem 0.85rem;">{html.escape(str(s['Pass_Status']))}</span></div>
-            <div class="kpi-foot"><span>Tier: {html.escape(str(s['Performance_Category']))}</span></div>
-        </div>
-        """,
+        (
+            f'<div class="kpi-card">'
+            f'<div class="kpi-top">'
+            f'<span class="kpi-label">Academic Status</span>'
+            f'<span class="kpi-icon" style="background:#FEF4E6;color:#F4A340;">🏅</span>'
+            f'</div>'
+            f'<div style="margin:0.35rem 0;"><span class="score-pill {status_pill}" style="font-size:1rem;padding:0.35rem 0.85rem;">{html.escape(str(s["Pass_Status"]))}</span></div>'
+            f'<div class="kpi-foot"><span>Tier: {html.escape(str(s["Performance_Category"]))}</span></div>'
+            f'</div>'
+        ),
         unsafe_allow_html=True,
     )
 
